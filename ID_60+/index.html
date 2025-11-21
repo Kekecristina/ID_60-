@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID 60+ - Verifique Notícias e Imagens</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --azul-pastel: #AFC8FF;
+            --azul-escuro: #5A7BB3;
+            --branco: #FFFFFF;
+            --cinza-claro: #F5F5F5;
+            --cinza-escuro: #333333;
+            --verde: #4CAF50;
+            --vermelho: #F44336;
+            --amarelo: #FFC107;
+            --roxo: #9C27B0;
+        }
+
+        body {
+            background-color: var(--cinza-claro);
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+            font-size: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 22px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 200px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--azul-pastel);
+            color: var(--cinza-escuro);
+            transform: translateY(-3px);
+        }
+
+        .btn-voice {
+            background-color: var(--verde);
+        }
+
+        .btn-danger {
+            background-color: var(--vermelho);
+        }
+
+        .btn-ia {
+            background-color: var(--roxo);
+        }
+
+        .card {
+            background-color: var(--branco);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2 {
+            color: var(--azul-escuro);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 36px;
+        }
+
+        h2 {
+            font-size: 30px;
+        }
+
+        h3 {
+            color: var(--azul-escuro);
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        header {
+            background-color: var(--azul-pastel);
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            color: var(--azul-escuro);
+            margin-left: 15px;
+        }
+
+        .hero {
+            background-color: var(--azul-pastel);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .voice-indicator {
+            background-color: var(--azul-pastel);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            display: none;
+            text-align: center;
+        }
+
+        .voice-indicator.active {
+            display: block;
+        }
+
+        .voice-pulse {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--verde);
+            margin: 0 auto 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 20px rgba(76, 175, 80, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+            }
+        }
+
+        .result {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .result.active {
+            display: block;
+        }
+
+        .veracity-indicator {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .true {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: var(--verde);
+        }
+
+        .false {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: var(--vermelho);
+        }
+
+        .uncertain {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #b58900;
+        }
+
+        .ia {
+            background-color: rgba(156, 39, 176, 0.2);
+            color: var(--roxo);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 20px;
+            border-radius: 10px;
+            border: 2px solid var(--azul-pastel);
+            margin-bottom: 20px;
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .image-upload {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: none;
+        }
+
+        .image-preview.active {
+            display: block;
+            margin: 0 auto;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-label {
+            display: inline-block;
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .file-label:hover {
+            background-color: var(--azul-pastel);
+            color: var(--cinza-escuro);
+        }
+
+        footer {
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+            padding: 20px 0;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .btn {
+                min-width: 150px;
+                padding: 12px 20px;
+                font-size: 20px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+            
+            .file-label {
+                padding: 12px 20px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <svg width="60" height="60" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="40" cy="40" r="38" fill="#5A7BB3" stroke="#AFC8FF" stroke-width="4"/>
+                    <path d="M25 40C25 31.7157 31.7157 25 40 25C48.2843 25 55 31.7157 55 40C55 48.2843 48.2843 55 40 55C31.7157 55 25 48.2843 25 40Z" fill="#AFC8FF"/>
+                    <path d="M35 35C35 32.2386 37.2386 30 40 30C42.7614 30 45 32.2386 45 35C45 37.7614 42.7614 40 40 40C37.2386 40 35 37.7614 35 35Z" fill="#5A7BB3"/>
+                    <path d="M30 45C30 42.2386 32.2386 40 35 40H45C47.7614 40 50 42.2386 50 45C50 47.7614 47.7614 50 45 50H35C32.2386 50 30 47.7614 30 45Z" fill="#5A7BB3"/>
+                    <text x="40" y="75" text-anchor="middle" fill="#5A7BB3" font-size="14" font-weight="bold">60+</text>
+                </svg>
+                <h1>ID 60+</h1>
+            </div>
+            <p>Verifique se notícias e imagens são verdadeiras</p>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <div class="hero">
+            <h2>Verificador de Notícias e Imagens</h2>
+            <p>Verifique se uma notícia é verdadeira ou se uma imagem foi criada por IA</p>
+        </div>
+        
+        <!-- Seção de Verificação de Notícias -->
+        <div class="card">
+            <h2>🔍 Verificar Notícia</h2>
+            <p>Cole ou digite a notícia que você quer verificar</p>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <button class="btn btn-voice" onclick="startVoiceInput()">
+                    🎤 Falar Notícia
+                </button>
+            </div>
+            
+            <textarea id="news-text" placeholder="Digite ou cole a notícia aqui..."></textarea>
+            <div style="text-align: center;">
+                <button class="btn" onclick="analyzeNews()">
+                    🔍 Verificar Notícia
+                </button>
+            </div>
+        </div>
+        
+        <!-- Seção de Verificação de Imagens IA -->
+        <div class="card">
+            <h2>🖼️ Verificar Imagem</h2>
+            <p>Verifique se uma imagem é verdadeira</p>
+            
+            <div class="image-upload">
+                <input type="file" id="image-input" class="file-input" accept="image/*">
+                <label for="image-input" class="file-label">
+                    📁 Escolher Imagem
+                </label>
+                <button class="btn btn-ia" onclick="analyzeImage()">
+                    Verificar se é verdadeiro
+                </button>
+            </div>
+            
+            <img id="image-preview" class="image-preview" src="" alt="Pré-visualização da imagem">
+        </div>
+        
+        <!-- Indicador de Voz -->
+        <div id="voice-input" class="voice-indicator">
+            <div class="voice-pulse"></div>
+            <p id="voice-status">Estou ouvindo... Fale claramente a notícia.</p>
+            <button class="btn btn-danger" onclick="stopVoiceInput()">Parar de Ouvir</button>
+        </div>
+        
+        <!-- Resultado da Análise de Notícias -->
+        <div id="analysis-result" class="result card">
+            <!-- Resultado da análise será inserido aqui -->
+        </div>
+        
+        <!-- Resultado da Análise de Imagens -->
+        <div id="image-analysis-result" class="result card">
+            <!-- Resultado da análise de imagem será inserido aqui -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 ID 60+. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de voz
+        function speakText(text) {
+            // Parar qualquer fala em andamento
+            window.speechSynthesis.cancel();
+            
+            // Criar nova fala
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 0.9; // Velocidade mais lenta para melhor compreensão
+            
+            // Iniciar fala
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Assistente de voz
+        function startVoiceInput() {
+            document.getElementById('voice-input').classList.add('active');
+            
+            speakText('Por favor, fale claramente a notícia que deseja verificar. Quando terminar, clique em Parar de Ouvir.');
+            
+            // Simulação de captura de voz
+            setTimeout(() => {
+                document.getElementById('voice-status').textContent = 'Processando sua notícia...';
+                
+                setTimeout(() => {
+                    // Simulação de análise
+                    simulateNewsAnalysis("Recebi uma mensagem dizendo que ganhei um prêmio e preciso pagar uma taxa para recebê-lo.");
+                }, 3000);
+            }, 5000);
+        }
+
+        function stopVoiceInput() {
+            document.getElementById('voice-input').classList.remove('active');
+            speakText('Entrada de voz interrompida.');
+        }
+
+        // Verificação de Notícias
+        function analyzeNews() {
+            const newsText = document.getElementById('news-text').value;
+            
+            if (!newsText.trim()) {
+                alert('Por favor, digite a notícia que deseja verificar.');
+                return;
+            }
+            
+            simulateNewsAnalysis(newsText);
+        }
+
+        function simulateNewsAnalysis(newsText) {
+            const resultDiv = document.getElementById('analysis-result');
+            
+            // Simulação de análise - em um sistema real, isso seria feito por um backend
+            let veracity, explanation, recommendations;
+            
+            if (newsText.toLowerCase().includes('prêmio') && newsText.toLowerCase().includes('taxa')) {
+                veracity = 'FALSA';
+                explanation = 'Esta é uma tentativa clara de golpe. Empresas sérias não cobram taxas antecipadas para o recebimento de prêmios.';
+                recommendations = 'Nunca pague taxas antecipadas para receber prêmios. Desconfie de ofertas que parecem boas demais para ser verdade.';
+            } else if (newsText.toLowerCase().includes('banco') && newsText.toLowerCase().includes('senha')) {
+                veracity = 'FALSA';
+                explanation = 'Esta mensagem é um golpe. Bancos nunca pedem senhas ou dados completos por mensagem, e-mail ou telefone.';
+                recommendations = 'Nunca compartilhe senhas ou dados bancários. Se receber uma mensagem suspeita, entre em contato com seu banco pelos canais oficiais.';
+            } else if (newsText.toLowerCase().includes('whatsapp') && newsText.toLowerCase().includes('pago')) {
+                veracity = 'FALSA';
+                explanation = 'Esta informação é falsa. O WhatsApp não cobra pelo uso do aplicativo.';
+                recommendations = 'Sempre verifique informações sobre serviços em sites oficiais. Não acredite em mensagens encaminhadas sem fonte confiável.';
+            } else {
+                veracity = 'INCONCLUSIVA';
+                explanation = 'Não foi possível verificar completamente esta informação com os dados fornecidos.';
+                recommendations = 'Recomendamos buscar fontes confiáveis e verificar a data da informação.';
+            }
+            
+            // Exibir resultado
+            resultDiv.innerHTML = `
+                <h2>Resultado da Análise da Notícia</h2>
+                <div class="veracity-indicator ${veracity.toLowerCase()}">
+                    Esta notícia parece ser: ${veracity}
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h3>Explicação:</h3>
+                    <p>${explanation}</p>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h3>Recomendações:</h3>
+                    <p>${recommendations}</p>
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn btn-voice" onclick="speakAnalysis()">
+                        🔊 Ouvir Resultado
+                    </button>
+                </div>
+            `;
+            
+            resultDiv.classList.add('active');
+            
+            // Rolar para o resultado
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function speakAnalysis() {
+            const resultDiv = document.getElementById('analysis-result');
+            const text = resultDiv.innerText || resultDiv.textContent;
+            speakText(text);
+        }
+
+        // Verificação de Imagens IA
+        document.getElementById('image-input').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('image-preview');
+                    preview.src = e.target.result;
+                    preview.classList.add('active');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function analyzeImage() {
+            const imageInput = document.getElementById('image-input');
+            const resultDiv = document.getElementById('image-analysis-result');
+            
+            if (!imageInput.files || !imageInput.files[0]) {
+                alert('Por favor, selecione uma imagem para verificar.');
+                return;
+            }
+            
+            // Simulação de análise de imagem por IA
+            // Em um sistema real, isso enviaria a imagem para uma API de análise
+            const fileName = imageInput.files[0].name.toLowerCase();
+            let iaProbability, explanation, details;
+            
+            // Simulação baseada em padrões comuns em imagens de IA
+            if (fileName.includes('ai') || fileName.includes('gerada') || fileName.includes('synthetic')) {
+                iaProbability = 'ALTA probabilidade de ser IA';
+                explanation = 'Esta imagem apresenta características típicas de imagens geradas por inteligência artificial.';
+                details = 'Padrões repetitivos, texturas inconsistentes e elementos pouco definidos sugerem criação por IA.';
+            } else if (Math.random() > 0.5) {
+                iaProbability = 'MODERADA probabilidade de ser IA';
+                explanation = 'Algumas características sugerem que esta imagem pode ter sido criada ou alterada por IA.';
+                details = 'Detectamos pequenas inconsistências que podem indicar manipulação por inteligência artificial.';
+            } else {
+                iaProbability = 'BAIXA probabilidade de ser IA';
+                explanation = 'Esta imagem parece ter sido criada por meios tradicionais (fotografia ou arte manual).';
+                details = 'Não foram detectados os padrões típicos de imagens geradas por IA.';
+            }
+            
+            // Exibir resultado
+            resultDiv.innerHTML = `
+                <h2>Resultado da Análise da Imagem</h2>
+                <div class="veracity-indicator ia">
+                    ${iaProbability}
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h3>Explicação:</h3>
+                    <p>${explanation}</p>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h3>Detalhes:</h3>
+                    <p>${details}</p>
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn btn-voice" onclick="speakImageAnalysis()">
+                        🔊 Ouvir Resultado
+                    </button>
+                </div>
+            `;
+            
+            resultDiv.classList.add('active');
+            
+            // Rolar para o resultado
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function speakImageAnalysis() {
+            const resultDiv = document.getElementById('image-analysis-result');
+            const text = resultDiv.innerText || resultDiv.textContent;
+            speakText(text);
+        }
+    </script>
+</body>
+</html>
